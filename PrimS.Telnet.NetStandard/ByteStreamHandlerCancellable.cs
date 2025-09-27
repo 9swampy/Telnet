@@ -41,10 +41,30 @@
     /// <param name="internalCancellation">A cancellation token.</param>
     /// <param name="millisecondReadDelay">Time to delay between reads from the stream.</param>
     public ByteStreamHandler(IByteStream byteStream, CancellationTokenSource internalCancellation, int millisecondReadDelay)
+      : this(byteStream, internalCancellation, millisecondReadDelay, NegotiationMode.Simple)
+    { }
+
+    /// <summary>
+    /// Initialises a new instance of the <see cref="ByteStreamHandler"/> class.
+    /// </summary>
+    /// <param name="byteStream">The byteStream to handle.</param>
+    /// <param name="internalCancellation">A cancellation token.</param>
+    /// <param name="millisecondReadDelay">Time to delay between reads from the stream.</param>
+    /// <param name="negotiationMode">The negotiation mode to use for this instance.</param>
+    public ByteStreamHandler(IByteStream byteStream, CancellationTokenSource internalCancellation, int millisecondReadDelay, NegotiationMode negotiationMode)
     {
       this.byteStream = byteStream;
       this.internalCancellation = internalCancellation;
       MillisecondReadDelay = millisecondReadDelay;
+
+      if (negotiationMode == NegotiationMode.Rfc1143)
+      {
+        rfc1143Negotiator = new Rfc1143OptionNegotiator(byteStream, internalCancellation);
+      }
+      else
+      {
+        rfc1143Negotiator = null;
+      }
     }
 
     private bool IsCancellationRequested
