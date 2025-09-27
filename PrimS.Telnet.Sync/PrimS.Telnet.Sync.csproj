@@ -125,8 +125,17 @@
     <Compile Include="..\PrimS.Telnet.NetStandard\NetworkStream.cs">
       <Link>NetworkStream.cs</Link>
     </Compile>
+    <Compile Include="..\PrimS.Telnet.NetStandard\NegotiationMode.cs">
+      <Link>NegotiationMode.cs</Link>
+    </Compile>
+    <Compile Include="..\PrimS.Telnet.NetStandard\NegotiationStateManager.cs">
+      <Link>NegotiationStateManager.cs</Link>
+    </Compile>
     <Compile Include="..\PrimS.Telnet.NetStandard\Options.cs">
       <Link>Options.cs</Link>
+    </Compile>
+    <Compile Include="..\PrimS.Telnet.NetStandard\Rfc1143OptionNegotiator.cs">
+      <Link>Rfc1143OptionNegotiator.cs</Link>
     </Compile>
     <Compile Include="..\PrimS.Telnet.NetStandard\PreprocessorAsyncAdapter.cs">
       <Link>PreprocessorAsyncAdapter.cs</Link>

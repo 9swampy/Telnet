@@ -16,7 +16,7 @@
     /// <returns>Any text read from the stream.</returns>
     public string Read(TimeSpan timeout)
     {
-      var handler = new ByteStreamHandler(ByteStream, InternalCancellation, MillisecondReadDelay);
+      var handler = new ByteStreamHandler(ByteStream, InternalCancellation, MillisecondReadDelay, NegotiationMode);
       return handler.Read(timeout);
     }
   }

@@ -120,7 +120,7 @@
     public Task<string> ReadAsync(TimeSpan timeout)
     {
 #pragma warning disable CA2000 // Dispose objects before losing scope
-      var handler = new ByteStreamHandler(ByteStream, InternalCancellation, MillisecondReadDelay);
+      var handler = new ByteStreamHandler(ByteStream, InternalCancellation, MillisecondReadDelay, NegotiationMode);
 #pragma warning restore CA2000 // Dispose objects before losing scope
       return handler.ReadAsync(timeout);
     }

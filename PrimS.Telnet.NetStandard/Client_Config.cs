@@ -151,6 +151,12 @@
 #endif
       ProactiveOptionNegotiation()
     {
+      if (NegotiationMode == NegotiationMode.Rfc1143)
+      {
+        var negotiator = new Rfc1143OptionNegotiator(ByteStream, InternalCancellation);
+        negotiator.EnableOptionOnServer(Options.SuppressGoAhead);
+      }
+
       var supressGoAhead = SuppressGoAheadBuffer;
 #if ASYNC
       return ByteStream.WriteAsync(supressGoAhead, 0, supressGoAhead.Length, InternalCancellation.Token);

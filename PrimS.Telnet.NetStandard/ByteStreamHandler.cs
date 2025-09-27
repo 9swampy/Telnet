@@ -13,6 +13,7 @@
   public partial class ByteStreamHandler : IByteStreamHandler
   {
     private readonly IByteStream byteStream;
+    private readonly Rfc1143OptionNegotiator? rfc1143Negotiator;
 
     private bool IsResponsePending
     {
@@ -201,6 +202,17 @@
 #endif
         case (int)Commands.Dont:
         case (int)Commands.Wont:
+          if (rfc1143Negotiator != null)
+          {
+#if ASYNC
+            return
+#endif
+            PreprocessorAsyncAdapter.Execute(() => rfc1143Negotiator.HandleCommand(inputVerb));
+#if !ASYNC
+            break;
+#endif
+          }
+
           // We should ignore Don't\Won't because that is the default state.
           // Only reply on state change. This helps avoid loops.
           // See RFC1143: https://tools.ietf.org/html/rfc1143
@@ -211,6 +223,16 @@
 #endif
         case (int)Commands.Do:
         case (int)Commands.Will:
+          if (rfc1143Negotiator != null)
+          {
+#if ASYNC
+            return
+#endif
+            PreprocessorAsyncAdapter.Execute(() => rfc1143Negotiator.HandleCommand(inputVerb));
+#if !ASYNC
+            break;
+#endif
+          }
 #if ASYNC
           return
 #endif
@@ -218,7 +240,19 @@
 #if !ASYNC
           break;
 #endif
+
         case (int)Commands.Subnegotiation:
+          if (rfc1143Negotiator != null)
+          {
+#if ASYNC
+            return
+#endif
+            PreprocessorAsyncAdapter.Execute(() => rfc1143Negotiator.ProcessSubnegotiation(cmdByte => InterpretNextAsCommand(cmdByte)));
+#if !ASYNC
+            break;
+#endif
+          }
+
 #if ASYNC
           return
 #endif

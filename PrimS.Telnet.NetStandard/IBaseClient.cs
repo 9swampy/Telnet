@@ -19,5 +19,10 @@
     /// The read delay ms.
     /// </summary>
     int MillisecondReadDelay { get; set; }
+
+    /// <summary>
+    /// Gets or sets the telnet option negotiation mode.
+    /// </summary>
+    NegotiationMode NegotiationMode { get; set; }
   }
 }

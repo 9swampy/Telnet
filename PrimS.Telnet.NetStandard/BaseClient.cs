@@ -26,6 +26,11 @@
     /// <inheritdoc/>
     public int MillisecondReadDelay { get; set; } = DefaultMillisecondReadDelay;
 
+    /// <summary>
+    /// Gets or sets the telnet option negotiation mode.
+    /// </summary>
+    public NegotiationMode NegotiationMode { get; set; } = NegotiationMode.Simple;
+
     /// <inheritdoc/>
     public bool IsConnected
     {
